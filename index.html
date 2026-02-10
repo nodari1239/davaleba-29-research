@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+             <button onclick="document.getElementById('demo').innerHTML = Date()">The time is?</button>
+             <p id="demo"></p>
+<button onclick="displayDate()">The time is?</button>
+<div id="box" style="width:200px;height:100px;padding:16px;border:1px solid #000;">
+Move mouse over this box
+</div>
+<p id="demooo">Move the mouse in this window!</p>
+<input id="k" type="text" placeholder="Press a key">
+<p id="demov"></p>
+<p id="demob"></p>
+<p id="demon"></p>
+<img id="myImg"
+src="https://www.w3schools.com/images/w3schools_green.jpg" width="120">
+<p id="demou"></p>
+<p id="clock"></p>
+<button id="btn">Start</button>
+<p id="demoa"></p>
+<button id="start">Start Counter</button>
+<button id="stop">Stop</button>
+<p id="counter">0</p>
+<button id="btn2">Click</button>
+<p id="demo2"></p>
+<button id="adda">Add</button>
+<button id="removea">Remove</button>
+<button id="testa">Test click</button>
+
+<p id="demoqq"></p>
+
+
+
+
+
+
+<script>
+function displayDate() {
+  document.getElementById("demo").innerHTML = Date();
+}
+const box = document.getElementById("box");
+box.addEventListener("mouseover", function () {
+  box.innerHTML = "Mouse is over me!";
+});
+box.addEventListener("mouseout", function () {
+  box.innerHTML = "Move is out!";
+});
+document.addEventListener("mousemove", function (event) {
+  document.getElementById("demooo").innerHTML =
+  "X: " + event.clientX + " Y: " + event.clientY;
+});
+const k = document.getElementById("k");
+k.addEventListener("keydown", function (event) {
+  document.getElementById("demov").innerHTML = "You pressed: " + event.key;
+});
+document.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("demob").innerHTML = "HTML is loaded!";
+});
+window.addEventListener("load", function () {
+  document.getElementById("demon").innerHTML = "Page is fully loaded!";
+});
+const img = document.getElementById("myImg");
+img.addEventListener("load", function () {
+  document.getElementById("demou").innerHTML = "Image loaded!";
+});
+setInterval(showTime, 1000);
+function showTime() {
+  const d = new Date();
+  document.getElementById("clock").innerHTML =
+  d.getHours() + ":" + d.getMinutes() + ":" + d.getSeconds();
+}
+document.getElementById("btn").addEventListener("click", function () {
+  setTimeout(showMsg, 2000);
+});
+function showMsg() {
+  document.getElementById("demoa").innerHTML = "Hello after 2 seconds!";
+}
+let myInterval;
+let count = 0;
+const btnStart = document.getElementById("start");
+const btnStop = document.getElementById("stop");
+document.getElementById("start").addEventListener("click", function () {
+  myInterval = setInterval(counter, 1000);
+});
+document.getElementById("stop").addEventListener("click", function () {
+  clearInterval(myInterval);
+});
+function counter() {
+  count++;
+  document.getElementById("counter").innerHTML = count;
+}
+const btn = document.getElementById("btn2");
+btn.addEventListener("click", myFunction);
+function myFunction() {
+  document.getElementById("demo2").innerHTML = "Clicked!";
+}
+const testa = document.getElementById("testa");
+const removea = document.getElementById("removea");
+const adda = document.getElementById("adda");
+function myFunction() {
+   document.getElementById("demoqq").innerHTML += "Hello!";
+}
+adda.addEventListener("click", function () {
+  testa.addEventListener("click", myFunction);
+});
+removea.addEventListener("click", function () {
+  testa.removeEventListener("click", myFunction);
+});
+</script>
+</body>
+</html>
